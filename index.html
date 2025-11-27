@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全齡輔具體驗展示中心 Mockup</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide UMD Icons -->
+  <script src="https://unpkg.com/lucide@0.258.0/dist/lucide.min.js"></script>
+  <!-- React + ReactDOM CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <!-- Babel CDN for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-gray-100">
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+const { useState } = React;
+const { Star, MapPin, Phone, Globe, Clock, Share2, Bookmark, Navigation, Search, Menu, X, MessageCircle, ThumbsUp, Image: ImageIcon } = lucideIcons;
+
+function ActionButton({ icon, label, active = false }) {
+  return (
+    <button className={`flex flex-col items-center justify-center min-w-[60px] py-1 ${active ? 'text-blue-600' : 'text-blue-500 hover:text-blue-700'}`}>
+      <div className={`p-2 rounded-full border ${active ? 'bg-blue-600 text-white border-blue-600' : 'border-blue-500'}`}>
+        {icon}
+      </div>
+      <span className="text-xs mt-1 font-medium">{label}</span>
+    </button>
+  );
+}
+
+function GoogleMapsMockup() {
+  const [activeTab, setActiveTab] = useState('overview');
+
+  const businessData = {
+    name: "全齡輔具體驗展示中心 | 輪椅・電動床・長照補助諮詢",
+    rating: 4.9,
+    reviewCount: 486,
+    category: "醫療器材供應商",
+    address: "704台南市東區長榮路四段",
+    phone: "07-123-4567",
+    website: "www.anju-care-demo.com",
+    hours: "營業中 ⋅ 打烊時間：21:00",
+    description: "【專業親切，體驗環境舒適】現場展示多款人體工學輪椅、居家電動護理床。駐點物理治療師提供免費適配評估。專人協助辦理長照 2.0 輔具補助申請。歡迎預約試躺體驗。",
+    posts: [
+      { id:1, date:"2 天前", title:"👴 長照 2.0 補助申請教學講座", content:"搞不懂輔具補助怎麼申請嗎？本週末下午 2 點，我們邀請專業社工師現場解說，教您如何省下最高 70% 的輔具費用！名額有限，請私訊報名。", imageColor:"bg-orange-100", action:"立即報名" },
+      { id:2, date:"5 天前", title:"新品上市：超輕量碳纖維輪椅", content:"重量僅 8.9 公斤！適合頻繁外出就醫、旅遊的長輩。獨家避震系統，歡迎帶家中長輩來現場試乘。", imageColor:"bg-blue-100", action:"查看詳情" }
+    ],
+    reviews: [
+      { id:1, user:"陳小美", rating:5, time:"2 週前", text:"帶爸爸來挑選電動護理床，店員非常專業，詳細解說了三馬達和二馬達的差別。現場還可以直接試躺，最後我們選了適合爸爸脊椎支撐的款式。店長還主動教我們怎麼申請長照補助，省了不少錢，大推！", response:"業主回覆：謝謝陳小姐的詳細評論！很高興爸爸能挑到滿意的電動床。若後續有申請長照補助的核銷問題，隨時歡迎打電話回來詢問喔！" },
+      { id:2, user:"Lin David", rating:5, time:"1 個月前", text:"找了好幾家店，這裡的爬梯機款式最齊全。原本擔心買了不會用，還好有物理治療師現場教學，並讓我們實際操作體驗。無障礙停車很方便，推輪椅進去完全沒障礙。", response:"業主回覆：感謝您的肯定！操作爬梯機的安全是我們最重視的，很高興能解決您上下樓梯的困擾。" }
+    ]
+  };
+
+  return (
+    <div className="flex flex-col h-screen bg-white font-sans text-gray-800 overflow-hidden md:flex-row">
+      {/* 左側資訊欄 */}
+      <div className="w-full md:w-[420px] h-full flex flex-col border-r border-gray-200 bg-white shadow-xl z-10 overflow-hidden">
+        {/* 搜尋列 */}
+        <div className="p-4 border-b border-gray-200 flex items-center shadow-sm z-20 bg-white">
+          <Menu className="text-gray-500 mr-4" size={24} />
+          <div className="flex-1 bg-white border border-gray-300 rounded-lg flex items-center px-3 py-2 shadow-sm">
+            <span className="text-gray-800 text-sm truncate">{businessData.name}</span>
+            <X className="ml-auto text-gray-400" size={16} />
+          </div>
+          <Search className="text-blue-600 ml-3" size={24} />
+        </div>
+
+        {/* 滾動內容 */}
+        <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300">
+          {/* Header Image */}
+          <div className="h-56 bg-gray-100 relative group cursor-pointer overflow-hidden">
+             <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=800&auto=format&fit=crop" alt="全齡輔具體驗展示中心內部環境" className="w-full h-full object-cover"/>
+             <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black/60 to-transparent"></div>
+             <div className="absolute bottom-4 left-4 text-white font-bold text-shadow-md pr-4">
+               <h1 className="text-2xl drop-shadow-md leading-tight">{businessData.name}</h1>
+             </div>
+          </div>
+
+          {/* 基本資訊 */}
+          <div className="p-5 border-b border-gray-100">
+            <div className="flex items-center space-x-1 mb-2">
+              <span className="text-orange-500 font-bold text-sm">{businessData.rating}</span>
+              <div className="flex text-orange-400">{[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}</div>
+              <span className="text-gray-500 text-sm">({businessData.reviewCount})</span>
+              <span className="text-gray-400 text-sm">• {businessData.category}</span>
+            </div>
+            <div className="flex justify-between mt-4 mb-2">
+              <ActionButton icon={<Navigation size={20}/>} label="路線" active/>
+              <ActionButton icon={<Bookmark size={20}/>} label="儲存"/>
+              <ActionButton icon={<Phone size={20}/>} label="通話"/>
+              <ActionButton icon={<Globe size={20}/>} label="網站"/>
+              <ActionButton icon={<Share2 size={20}/>} label="分享"/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 地圖區域 */}
+      <div className="hidden md:flex flex-1 bg-gray-200 relative overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
+           <div className="relative">
+             <div className="absolute -top-16 -left-20 bg-white px-4 py-2 rounded-lg shadow-lg border border-gray-200 whitespace-nowrap z-20">
+               <p className="font-bold text-sm">{businessData.name}</p>
+               <p className="text-xs text-orange-500 font-bold">4.9 ★★★★★</p>
+               <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 rotate-45 w-3 h-3 bg-white border-r border-b border-gray-200"></div>
+             </div>
+             <MapPin size={48} className="text-red-600 drop-shadow-2xl filter" fill="currentColor"/>
+           </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Render
+ReactDOM.createRoot(document.getElementById('root')).render(<GoogleMapsMockup />);
+
+</script>
+
+</body>
+</html>
